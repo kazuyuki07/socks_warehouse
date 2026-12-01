@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: warehouse
+    
+  datasource:
+    url: ${DB_URI:jdbc:postgresql://127.0.0.1:6385/warehouse_service}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog.yaml
+    enabled: true
+    drop-first: false
+    default-schema: public
+    
+server:
+  port: 3010
